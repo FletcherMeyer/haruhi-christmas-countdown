@@ -1,8 +1,8 @@
 # Haruhi Christmas Countdown
 
 A Discord bot that posts one GIF a day, at midnight US Central time: Haruhi announcing
-today's date. The clip's burned-in subtitle ("Today's December 16th, so we have a week
-plus a day until the 24th.") is redrawn with the current month and day. On December 16th
+today's date and how long is left until December 24th. The clip's burned-in subtitle ("Today's December 16th, so we have a week
+plus a day until the 24th.") is redrawn with the current date and countdown. On December 16th
 the original goes out untouched.
 
 **[Add it to your server](https://discord.com/oauth2/authorize?client_id=1587791573498724354&permissions=35840&scope=bot+applications.commands)**

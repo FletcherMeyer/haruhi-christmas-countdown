@@ -23,6 +23,25 @@ def test_captions():
     assert names == "1st 2nd 3rd 4th 11th 12th 13th 21st 22nd 23rd 30th 31st".split()
 
 
+@pytest.mark.parametrize(
+    "day, left",
+    [
+        ((2026, 12, 30), "51 weeks plus 2 days"),
+        ((2026, 12, 31), "51 weeks plus 1 day"),
+        ((2026, 12, 15), "1 week plus 2 days"),
+        ((2026, 12, 16), "a week plus a day"),
+        ((2026, 12, 17), "1 week plus 0 days"),
+        ((2026, 12, 23), "0 weeks plus 1 day"),
+        ((2026, 12, 24), "0 weeks and 0 days"),
+        ((2026, 12, 25), "0 weeks and 0 days"),
+        ((2026, 12, 26), "51 weeks plus 6 days"),
+        ((2027, 12, 26), "52 weeks plus 0 days"),  # 2028 is a leap year
+    ],
+)
+def test_countdown(day, left):
+    assert f"so we have {left} until the 24th." in render.caption(dt.date(*day))
+
+
 def test_every_caption_fits_the_frame():
     for offset in range(366):
         text = render.caption(dt.date(2028, 1, 1) + dt.timedelta(offset))

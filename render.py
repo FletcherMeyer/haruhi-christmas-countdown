@@ -33,10 +33,25 @@ def ordinal(day: int) -> str:
     return f"{day}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(day % 10, 'th') }"
 
 
+def time_left(date: dt.date) -> str:
+    """Weeks and days until the next December 24th."""
+    if date.month == 12 and date.day in (24, 25):  # Christmas Day still reads zero
+        return "0 weeks and 0 days"
+    target = dt.date(date.year, 12, 24)
+    if date > target:
+        target = target.replace(year=date.year + 1)
+    weeks, days = divmod((target - date).days, 7)
+    return f"{weeks} week{'s' * (weeks != 1)} plus {days} day{'s' * (days != 1)}"
+
+
 def caption(date: dt.date) -> str:
+    if (date.month, date.day) == (ORIGINAL_MONTH, ORIGINAL_DAY):
+        left = "a week plus a day"  # the original wording
+    else:
+        left = time_left(date)
     return (
         f"Today's {MONTHS[date.month - 1]} {ordinal(date.day)}, "
-        "so we have a week plus a day until the 24th."
+        f"so we have {left} until the 24th."
     )
 
 
