@@ -1,0 +1,31 @@
+[Unit]
+Description=Haruhi Christmas Countdown Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/haruhi-countdown/.venv/bin/python /opt/haruhi-countdown/bot.py
+EnvironmentFile=/etc/haruhi-countdown/env
+Environment=PYTHONDONTWRITEBYTECODE=1
+DynamicUser=yes
+StateDirectory=haruhi-countdown
+StateDirectoryMode=0700
+UMask=0077
+Restart=always
+RestartSec=10
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+SystemCallFilter=@system-service
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
